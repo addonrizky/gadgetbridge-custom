@@ -265,6 +265,11 @@ open class GBApplication : Application() {
         if (!GBEnvironment.env().isTest) {
             ExternalServiceRegistry.scheduleBackgroundWork(this)
         }
+
+        // CUSTOM: periodic upload of watch samples to our own server
+        if (!GBEnvironment.env().isTest) {
+            nodomain.freeyourgadget.gadgetbridge.upload.SampleUploadWorker.schedule(this)
+        }
     }
 
     private fun startNotificationCollectorMonitorService() {

@@ -57,7 +57,8 @@
     <uses-permission android:name="nz.eloque.foss_wallet.dev.READ_CARDS"/>
 
     <!-- Make sure we don't get the INTERNET permission even when a dependency requires it -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- CUSTOM: INTERNET is required by the sample uploader (upload package) -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Internet Helper -->
     <uses-permission android:name="nodomain.freeyourgadget.internethelper.INTERNET"/>
