@@ -35,6 +35,11 @@ public class UploadSettingsActivity extends Activity {
         title.setTextSize(22);
         root.addView(title);
 
+        Button pair = new Button(this);
+        pair.setText("Pasangkan dengan kode");
+        pair.setOnClickListener(v -> startActivity(new android.content.Intent(this, PairActivity.class)));
+        root.addView(pair);
+
         final EditText url = new EditText(this);
         url.setHint("Server URL, e.g. http://100.86.45.10:8795/api/samples");
         url.setInputType(InputType.TYPE_TEXT_VARIATION_URI);

@@ -1502,6 +1502,11 @@
             </intent-filter>
         </activity>
 
+        <!-- CUSTOM: pairing screen (code XXXX-XXXX) -->
+        <activity
+            android:name=".upload.PairActivity"
+            android:exported="true"
+            android:label="Pasangkan jam" />
             <!-- CUSTOM: settings for the sample uploader -->
         <activity
             android:name=".upload.UploadSettingsActivity"
