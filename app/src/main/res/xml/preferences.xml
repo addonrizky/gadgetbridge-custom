@@ -164,6 +164,16 @@
         </PreferenceCategory>
     </PreferenceScreen>
 
+    <!-- CUSTOM: watch data upload settings -->
+    <Preference
+        android:icon="@drawable/ic_settings"
+        android:key="pref_custom_upload"
+        android:summary="Server URL and token for sending watch data"
+        android:title="Watch data upload"
+        app:iconSpaceReserved="false">
+        <intent android:action="nodomain.freeyourgadget.gadgetbridge.UPLOAD_SETTINGS" />
+    </Preference>
+
     <Preference
         android:icon="@drawable/ic_person"
         android:key="pref_category_activity_personal"
