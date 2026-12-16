@@ -1502,7 +1502,17 @@
             </intent-filter>
         </activity>
 
-    </application>
+            <!-- CUSTOM: settings for the sample uploader -->
+        <activity
+            android:name=".upload.UploadSettingsActivity"
+            android:exported="true"
+            android:label="Watch Upload">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+</application>
 
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
