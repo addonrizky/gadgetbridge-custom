@@ -89,15 +89,22 @@ public class SampleUploadWorker extends Worker {
             List<? extends ActivitySample> samples = provider.getAllActivitySamples(from, to);
             for (ActivitySample s : samples) {
                 if (out.length() >= BATCH) break;
+                // NOT_MEASURED (-1) means the watch reported nothing: send null, skip fully empty samples
+                int steps = s.getSteps();
+                int hr = s.getHeartRate();
+                maxTs = Math.max(maxTs, s.getTimestamp());
+                if (steps == ActivitySample.NOT_MEASURED && hr == ActivitySample.NOT_MEASURED) continue;
                 JSONObject o = new JSONObject();
                 o.put("ts", s.getTimestamp());
-                o.put("steps", s.getSteps());
-                o.put("heartRate", s.getHeartRate());
+                o.put("steps", steps == ActivitySample.NOT_MEASURED ? JSONObject.NULL : steps);
+                o.put("heartRate", hr == ActivitySample.NOT_MEASURED ? JSONObject.NULL : hr);
                 out.put(o);
-                maxTs = Math.max(maxTs, s.getTimestamp());
             }
         }
-        if (out.length() == 0) return;
+        if (out.length() == 0) {
+            if (maxTs >= from) prefs.edit().putInt(key, maxTs).apply();
+            return;
+        }
 
         JSONObject body = new JSONObject();
         body.put("deviceId", device.getAddress());
