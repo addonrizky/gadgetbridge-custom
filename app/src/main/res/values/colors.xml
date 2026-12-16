@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_light" type="color">#ff3d00</color>
-    <color name="primarydark_light" type="color">#dd2c00</color>
+    <color name="primary_light" type="color">#2f7f79</color>
+    <color name="primarydark_light" type="color">#276b66</color>
 
-    <color name="primary_dark" type="color">#ff3d00</color>
-    <color name="primarydark_dark" type="color">#dd2c00</color>
+    <color name="primary_dark" type="color">#4fa39c</color>
+    <color name="primarydark_dark" type="color">#3e8a84</color>
 
-    <color name="accent" type="color">#0091ea</color>
+    <color name="accent" type="color">#2f7f79</color>
 
     <color name="last_activity_running" type="color">#FB923C</color>
     <color name="last_activity_cycling" type="color">#38BDF8</color>
@@ -22,9 +22,9 @@
 
     <color name="divider" type="color">#1f000000</color>
 
-    <color name="subtab_pill_dark" type="color">#3A1512</color>
-    <color name="subtab_pill_on_dark" type="color">#FF6E5C</color>
-    <color name="subtab_pill_light" type="color">#FBDBD5</color>
+    <color name="subtab_pill_dark" type="color">#12302D</color>
+    <color name="subtab_pill_on_dark" type="color">#7CCBC4</color>
+    <color name="subtab_pill_light" type="color">#E3F0EE</color>
 
     <color name="bar_shade_light" type="color">#1A000000</color>
     <color name="bar_shade_dark" type="color">#59000000</color>
